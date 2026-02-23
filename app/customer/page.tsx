@@ -78,6 +78,13 @@ export default function CustomerPage() {
       setUser(JSON.parse(userData));
       setLoading(false);
     }
+
+    const handleNavigateToByProducts = () => {
+      setCurrentScreen(1);
+    };
+
+    window.addEventListener('navigateToByProducts', handleNavigateToByProducts);
+    return () => window.removeEventListener('navigateToByProducts', handleNavigateToByProducts);
   }, [router]);
 
   useEffect(() => {
@@ -150,10 +157,12 @@ export default function CustomerPage() {
   ];
 
   const byProducts = [
-    { id: "dried-meat", name: "Dried Meat", image: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&h=300&fit=crop", bgColor: "#fef3c7" },
-    { id: "dried-veg", name: "Dried Vegetables", image: "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=400&h=300&fit=crop", bgColor: "#dcfce7" },
-    { id: "groundnut", name: "Groundnut Haulms", image: "https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=400&h=300&fit=crop", bgColor: "#f3e8ff" },
-    { id: "eggs", name: "Country Eggs", image: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&h=300&fit=crop", bgColor: "#ffedd5" },
+    { id: "meat", name: "Meats", image: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&h=300&fit=crop", bgColor: "#d1f4e0", items: ["Ready to Cook Mutton", "Ready to Cook Chicken", "Marinated Meat", "Curry Cut Meat"] },
+    { id: "vegetables", name: "Vegetables", image: "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=400&h=300&fit=crop", bgColor: "#d1f4e0", items: ["Dried Tomatoes", "Dried Leafy Greens", "Dehydrated Vegetables", "Sun-Dried Veggies"] },
+    { id: "dried-fruits", name: "Dried Fruits", image: "https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=400&h=300&fit=crop", bgColor: "#d1f4e0" },
+    { id: "eggs", name: "Country Eggs", image: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&h=300&fit=crop", bgColor: "#d1f4e0" },
+    { id: "dried-fish", name: "Dried Fish", image: "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=400&h=300&fit=crop", bgColor: "#d1f4e0" },
+    { id: "dairy", name: "Dairy Products", image: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400&h=300&fit=crop", bgColor: "#d1f4e0", items: ["Organic Ghee", "Fresh Paneer", "Natural Yogurt", "Farm Cheese", "Fresh Butter", "Buttermilk"] },
   ];
 
   const categories = [
@@ -185,7 +194,7 @@ export default function CustomerPage() {
             weightRangeMax: 28,
             age: "8 months",
             available: 8,
-            price: 22000,
+            price: 650,
             category: "mutton",
             bulkAvailable: true,
           },
@@ -196,12 +205,12 @@ export default function CustomerPage() {
             weightRangeMax: 1,
             age: "Daily Fresh",
             available: 25,
-            price: 750,
+            price: 650,
             category: "mutton",
             bulkAvailable: false,
           },
         ],
-        image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=800&h=600&fit=crop",
+        image: "/healthy-goat-farm-india.jpg",
       },
       {
         id: 2,
@@ -219,12 +228,12 @@ export default function CustomerPage() {
             weightRangeMax: 1.8,
             age: "6 months",
             available: 25,
-            price: 420,
+            price: 350,
             category: "chicken",
             bulkAvailable: false,
           },
         ],
-        image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&h=600&fit=crop",
+        image: "/desi-country-chicken-farm.jpg",
       },
       {
         id: 3,
@@ -236,18 +245,18 @@ export default function CustomerPage() {
         location: { lat: 17.2345, lng: 78.5678 },
         products: [
           {
-            type: "Buffalo Milk",
-            breed: "Murrah Buffalo",
+            type: "Cow Milk",
+            breed: "Desi Cow",
             weightRangeMin: 1,
             weightRangeMax: 1,
             age: "Fresh Daily",
             available: 50,
-            price: 65,
+            price: 60,
             category: "milk",
             bulkAvailable: true,
           },
         ],
-        image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=800&h=600&fit=crop",
+        image: "/dairy-buffalo-milk-farm.jpg",
       },
       {
         id: 4,
@@ -265,12 +274,12 @@ export default function CustomerPage() {
             weightRangeMax: 1,
             age: "Fresh Harvest",
             available: 100,
-            price: 45,
+            price: 40,
             category: "vegetables",
             bulkAvailable: false,
           },
         ],
-        image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&h=600&fit=crop",
+        image: "/organic-vegetable-farm-india.jpg",
       },
       {
         id: 6,
@@ -288,7 +297,7 @@ export default function CustomerPage() {
             weightRangeMax: 5,
             age: "Fresh Made",
             available: 30,
-            price: 850,
+            price: 600,
             category: "dairy",
             bulkAvailable: true,
           },
@@ -299,7 +308,7 @@ export default function CustomerPage() {
             weightRangeMax: 2,
             age: "Daily Fresh",
             available: 50,
-            price: 320,
+            price: 400,
             category: "dairy",
             bulkAvailable: false,
           },
@@ -310,7 +319,7 @@ export default function CustomerPage() {
             weightRangeMax: 5,
             age: "Daily Fresh",
             available: 40,
-            price: 180,
+            price: 70,
             category: "dairy",
             bulkAvailable: true,
           },
@@ -321,12 +330,34 @@ export default function CustomerPage() {
             weightRangeMax: 1,
             age: "Aged 2 weeks",
             available: 25,
-            price: 450,
+            price: 500,
             category: "dairy",
             bulkAvailable: false,
           },
+          {
+            type: "Fresh Butter",
+            breed: "Cow Milk",
+            weightRangeMin: 0.25,
+            weightRangeMax: 2,
+            age: "Fresh Made",
+            available: 35,
+            price: 450,
+            category: "dairy",
+            bulkAvailable: true,
+          },
+          {
+            type: "Buttermilk",
+            breed: "Cow Milk",
+            weightRangeMin: 0.5,
+            weightRangeMax: 5,
+            age: "Daily Fresh",
+            available: 60,
+            price: 40,
+            category: "dairy",
+            bulkAvailable: true,
+          },
         ],
-        image: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=800&h=600&fit=crop",
+        image: "/dairy-buffalo-milk-farm.jpg",
       },
       {
         id: 5,
@@ -344,12 +375,12 @@ export default function CustomerPage() {
             weightRangeMax: 25,
             age: "7 months",
             available: 12,
-            price: 680,
+            price: 550,
             category: "mutton",
             bulkAvailable: true,
           },
         ],
-        image: "https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=800&h=600&fit=crop",
+        image: "/healthy-goat-farm-india.jpg",
       },
       {
         id: 7,
@@ -367,7 +398,7 @@ export default function CustomerPage() {
             weightRangeMax: 10,
             age: "Fresh Harvest",
             available: 200,
-            price: 120,
+            price: 140,
             category: "nuts",
             bulkAvailable: true,
           },
@@ -378,12 +409,370 @@ export default function CustomerPage() {
             weightRangeMax: 5,
             age: "Fresh Made",
             available: 50,
+            price: 380,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+        ],
+        image: "https://tse4.mm.bing.net/th/id/OIP.Jaom5CRHXHFrl1w0QWogygHaE8?pid=Api&P=0&h=180",
+      },
+      {
+        id: 8,
+        name: "Dried Meat Products",
+        village: "Tandur",
+        distance: 22,
+        rating: 4.6,
+        verified: true,
+        location: { lat: 17.2456, lng: 77.5789 },
+        products: [
+          {
+            type: "Dried Goat Meat",
+            breed: "Sun Dried",
+            weightRangeMin: 0.5,
+            weightRangeMax: 5,
+            age: "Preserved",
+            available: 30,
+            price: 850,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Chicken",
+            breed: "Smoked",
+            weightRangeMin: 0.5,
+            weightRangeMax: 3,
+            age: "Preserved",
+            available: 25,
+            price: 750,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+        ],
+        image: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=800&h=600&fit=crop",
+      },
+      {
+        id: 9,
+        name: "Organic Dried Vegetables",
+        village: "Zaheerabad",
+        distance: 28,
+        rating: 4.5,
+        verified: true,
+        location: { lat: 17.6789, lng: 77.6012 },
+        products: [
+          {
+            type: "Dried Tomatoes",
+            breed: "Organic",
+            weightRangeMin: 0.25,
+            weightRangeMax: 2,
+            age: "Sun Dried",
+            available: 40,
+            price: 320,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Leafy Greens",
+            breed: "Organic",
+            weightRangeMin: 0.1,
+            weightRangeMax: 1,
+            age: "Dehydrated",
+            available: 35,
+            price: 350,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+          {
+            type: "Dried Onions",
+            breed: "Organic",
+            weightRangeMin: 0.25,
+            weightRangeMax: 1.5,
+            age: "Dehydrated",
+            available: 30,
+            price: 280,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Garlic",
+            breed: "Organic",
+            weightRangeMin: 0.1,
+            weightRangeMax: 1,
+            age: "Sun Dried",
+            available: 25,
+            price: 420,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+          {
+            type: "Dried Carrots",
+            breed: "Organic",
+            weightRangeMin: 0.25,
+            weightRangeMax: 1.5,
+            age: "Dehydrated",
+            available: 35,
+            price: 300,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Beetroot",
+            breed: "Organic",
+            weightRangeMin: 0.25,
+            weightRangeMax: 1,
+            age: "Sun Dried",
+            available: 28,
+            price: 340,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+        ],
+        image: "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&h=600&fit=crop",
+      },
+      {
+        id: 10,
+        name: "Country Eggs Farm",
+        village: "Pargi",
+        distance: 19,
+        rating: 4.8,
+        verified: true,
+        location: { lat: 17.1234, lng: 78.4567 },
+        products: [
+          {
+            type: "Country Eggs",
+            breed: "Free Range",
+            weightRangeMin: 1,
+            weightRangeMax: 1,
+            age: "Fresh Daily",
+            available: 100,
+            price: 7,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Duck Eggs",
+            breed: "Farm Fresh",
+            weightRangeMin: 1,
+            weightRangeMax: 1,
+            age: "Fresh Daily",
+            available: 50,
+            price: 10,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+        ],
+        image: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=800&h=600&fit=crop",
+      },
+      {
+        id: 11,
+        name: "Groundnut Haulms Supply",
+        village: "Kodangal",
+        distance: 30,
+        rating: 4.4,
+        verified: true,
+        location: { lat: 17.0123, lng: 77.8901 },
+        products: [
+          {
+            type: "Groundnut Haulms",
+            breed: "Cattle Fodder",
+            weightRangeMin: 10,
+            weightRangeMax: 100,
+            age: "Dried",
+            available: 500,
+            price: 30,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Groundnut Cake",
+            breed: "Animal Feed",
+            weightRangeMin: 5,
+            weightRangeMax: 50,
+            age: "Processed",
+            available: 200,
+            price: 50,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+        ],
+        image: "https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=800&h=600&fit=crop",
+      },
+      {
+        id: 13,
+        name: "Dried Fruits Farm",
+        village: "Anantapur",
+        distance: 32,
+        rating: 4.6,
+        verified: true,
+        location: { lat: 14.6819, lng: 77.6006 },
+        products: [
+          {
+            type: "Dried Mango",
+            breed: "Organic",
+            weightRangeMin: 0.1,
+            weightRangeMax: 0.5,
+            age: "Sun Dried",
+            available: 40,
+            price: 35,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Banana",
+            breed: "Natural",
+            weightRangeMin: 0.1,
+            weightRangeMax: 0.5,
+            age: "Dehydrated",
+            available: 35,
+            price: 28,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+          {
+            type: "Dried Papaya",
+            breed: "Organic",
+            weightRangeMin: 0.1,
+            weightRangeMax: 0.5,
+            age: "Sun Dried",
+            available: 30,
+            price: 32,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Figs",
+            breed: "Premium",
+            weightRangeMin: 0.1,
+            weightRangeMax: 0.5,
+            age: "Naturally Dried",
+            available: 25,
+            price: 55,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+          {
+            type: "Dried Dates",
+            breed: "Medjool",
+            weightRangeMin: 0.1,
+            weightRangeMax: 0.5,
+            age: "Premium Quality",
+            available: 45,
+            price: 48,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Apricots",
+            breed: "Turkish",
+            weightRangeMin: 0.1,
+            weightRangeMax: 0.5,
+            age: "Sun Dried",
+            available: 30,
+            price: 52,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+          {
+            type: "Raisins",
+            breed: "Seedless",
+            weightRangeMin: 0.1,
+            weightRangeMax: 0.5,
+            age: "Premium",
+            available: 50,
+            price: 24,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Pineapple",
+            breed: "Organic",
+            weightRangeMin: 0.1,
+            weightRangeMax: 0.5,
+            age: "Dehydrated",
+            available: 28,
+            price: 38,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+        ],
+        image: "https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=800&h=600&fit=crop",
+      },
+      {
+        id: 12,
+        name: "Coastal Dried Fish",
+        village: "Nellore",
+        distance: 35,
+        rating: 4.7,
+        verified: true,
+        location: { lat: 14.4426, lng: 79.9865 },
+        products: [
+          {
+            type: "Dried Bombil (Bombay Duck)",
+            breed: "Sun Dried",
+            weightRangeMin: 0.25,
+            weightRangeMax: 2,
+            age: "Preserved",
+            available: 50,
+            price: 280,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Nethili (Anchovy)",
+            breed: "Salted",
+            weightRangeMin: 0.25,
+            weightRangeMax: 1,
+            age: "Preserved",
+            available: 40,
+            price: 220,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+          {
+            type: "Dried Ayala (Mackerel)",
+            breed: "Sun Dried",
+            weightRangeMin: 0.5,
+            weightRangeMax: 2,
+            age: "Preserved",
+            available: 35,
+            price: 320,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Eral (Prawns)",
+            breed: "Salted",
+            weightRangeMin: 0.25,
+            weightRangeMax: 1,
+            age: "Preserved",
+            available: 30,
+            price: 450,
+            category: "nuts",
+            bulkAvailable: false,
+          },
+          {
+            type: "Dried Mathi (Sardines)",
+            breed: "Sun Dried",
+            weightRangeMin: 0.25,
+            weightRangeMax: 1.5,
+            age: "Preserved",
+            available: 45,
+            price: 250,
+            category: "nuts",
+            bulkAvailable: true,
+          },
+          {
+            type: "Dried Vala (Ribbon Fish)",
+            breed: "Salted",
+            weightRangeMin: 0.5,
+            weightRangeMax: 2,
+            age: "Preserved",
+            available: 25,
             price: 350,
             category: "nuts",
             bulkAvailable: false,
           },
         ],
-        image: "https://images.unsplash.com/photo-1592921870789-04563d55041c?w=800&h=600&fit=crop",
+        image: "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=800&h=600&fit=crop",
       },
     ],
     []
@@ -490,7 +879,8 @@ export default function CustomerPage() {
   return (
     <div className="min-h-screen bg-white" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-gradient-to-r from-primary to-primary/90 shadow-lg">
+      <header className="bg-gradient-to-r from-primary to-primary/90 shadow-lg rounded-b-xl relative">
+        <div className="absolute inset-0 bg-white rounded-b-xl" style={{ zIndex: -1, transform: 'scale(1.01)' }}></div>
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -709,35 +1099,152 @@ export default function CustomerPage() {
       {/* Category Pills */}
       <div className="border-b bg-white shadow-sm">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-            <style jsx>{`
-              div::-webkit-scrollbar {
-                display: none;
-              }
-            `}</style>
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`flex-shrink-0 w-[90px] h-[100px] rounded-[16px] flex flex-col items-center justify-center gap-1.5 transition-all duration-300 ${
-                  selectedCategory === cat.id
-                    ? "border-2 border-[#16a34a] shadow-[0_0_20px_rgba(22,163,74,0.3)]"
-                    : "border-2 border-transparent shadow-[0_4px_12px_rgba(0,0,0,0.08)] hover:scale-105"
-                }`}
-                style={{ backgroundColor: cat.bgColor }}
-              >
-                <div className="w-14 h-14 flex items-center justify-center overflow-hidden rounded-xl">
-                  <img 
-                    src={cat.image} 
-                    alt={cat.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <span className="text-xs font-medium text-center leading-tight px-1">
-                  {cat.name}
-                </span>
-              </button>
-            ))}
+          {currentScreen === 0 && (
+            <div className="flex gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              <style jsx>{`
+                div::-webkit-scrollbar {
+                  display: none;
+                }
+              `}</style>
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`flex-shrink-0 w-[90px] h-[100px] rounded-[16px] flex flex-col items-center justify-center gap-1.5 transition-all duration-300 ${
+                    selectedCategory === cat.id
+                      ? "border-2 border-[#16a34a] shadow-[0_0_20px_rgba(22,163,74,0.3)]"
+                      : "border-2 border-transparent shadow-[0_4px_12px_rgba(0,0,0,0.08)] hover:scale-105"
+                  }`}
+                  style={{ backgroundColor: cat.bgColor }}
+                >
+                  <div className="w-14 h-14 flex items-center justify-center overflow-hidden rounded-xl">
+                    <img 
+                      src={cat.image} 
+                      alt={cat.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <span className="text-xs font-medium text-center leading-tight px-1">
+                    {cat.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {currentScreen === 1 && (
+            <div className="py-2">
+              <div className="text-center mb-6">
+                <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">By-Products & Value-Added</h2>
+                <p className="text-sm text-muted-foreground">Premium farm by-products for your needs</p>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                {byProducts.map((product) => (
+                  <div key={product.id} className="h-full">
+                    <Card 
+                      className="h-full hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 cursor-pointer border-2 border-gray-200 overflow-hidden group flex flex-col" 
+                      style={{ backgroundColor: product.bgColor }}
+                      onClick={() => {
+                        router.push(`/customer/by-products?category=${product.id}`);
+                      }}
+                    >
+                      <CardContent className="p-0 flex flex-col h-full">
+                        <div className="relative w-full h-40 overflow-hidden flex-shrink-0">
+                          <img 
+                            src={product.image} 
+                            alt={product.name} 
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        </div>
+                        <div className="p-4 text-center flex flex-col flex-grow justify-between">
+                          <p className="font-bold text-base mb-3">{product.name}</p>
+                          <Button size="sm" className="w-full shadow-lg hover:shadow-xl transition-all">
+                            View Products →
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {currentScreen === 2 && (
+            <div className="py-2">
+              <h2 className="text-2xl font-bold mb-6 text-center bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Services & Subscriptions</h2>
+              <div className="space-y-4">
+                <Link href="/customer/bulk">
+                  <Card className="hover:shadow-2xl hover:scale-[1.02] transition-all cursor-pointer bg-gradient-to-br from-green-50 via-white to-green-100 border-2 border-green-200">
+                    <CardContent className="p-6">
+                      <div className="flex items-center gap-4">
+                        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center shadow-xl">
+                          <Calendar className="h-10 w-10 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl font-bold mb-1">Function / Event Booking</h3>
+                          <p className="text-sm text-muted-foreground">Meat, Vegetables, Workers</p>
+                          <p className="text-xs text-green-600 font-semibold mt-1">One-click instant booking</p>
+                        </div>
+                        <Button size="lg" className="shadow-xl hover:shadow-2xl">Book Now</Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+
+                <Link href="/customer/apartment">
+                  <Card className="hover:shadow-2xl hover:scale-[1.02] transition-all cursor-pointer bg-gradient-to-br from-green-50 via-white to-green-100 border-2 border-green-200">
+                    <CardContent className="p-6">
+                      <div className="flex items-center gap-4">
+                        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center shadow-xl">
+                          <Home className="h-10 w-10 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl font-bold mb-1">Apartment Subscription</h3>
+                          <p className="text-sm text-muted-foreground">Milk, Meat, Vegetables, Eggs</p>
+                          <p className="text-xs text-green-600 font-semibold mt-1">Monthly/Weekly auto-delivery</p>
+                        </div>
+                        <Button size="lg" className="shadow-xl hover:shadow-2xl">Subscribe</Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {/* Screen Indicators */}
+          <div className="flex justify-center items-center gap-4 mt-4">
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setCurrentScreen(Math.max(0, currentScreen - 1))}
+              disabled={currentScreen === 0}
+              className="bg-white"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </Button>
+            <div className="flex gap-2">
+              {[0, 1, 2].map((screen) => (
+                <button
+                  key={screen}
+                  onClick={() => setCurrentScreen(screen)}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    currentScreen === screen ? "w-8 bg-primary" : "w-2 bg-gray-300 hover:bg-gray-400"
+                  }`}
+                />
+              ))}
+            </div>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setCurrentScreen(Math.min(2, currentScreen + 1))}
+              disabled={currentScreen === 2}
+              className="bg-white"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </Button>
           </div>
         </div>
       </div>
@@ -755,26 +1262,6 @@ export default function CustomerPage() {
                 style={{ opacity: currentBannerIndex === index ? 1 : 0 }}
               />
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Trust Banner */}
-      <div className="bg-white border-b border-accent/30">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-center gap-6 text-sm flex-wrap">
-            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
-              <ShieldCheck className="h-5 w-5 text-accent" />
-              <span className="font-semibold text-accent">Verified Farmers</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
-              <Video className="h-5 w-5 text-primary" />
-              <span className="font-semibold text-primary">Video Verification</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
-              <Truck className="h-5 w-5 text-secondary" />
-              <span className="font-semibold text-secondary">Live Tracking</span>
-            </div>
           </div>
         </div>
       </div>
@@ -839,76 +1326,78 @@ export default function CustomerPage() {
             filteredFarmers.map((farmer) => (
               <Card
                 key={farmer.id}
-                className="hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer bg-white border-2 border-gray-100 hover:border-primary/30 hover:scale-[1.02]"
+                className="hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer bg-white border border-gray-200 hover:border-primary/50 hover:scale-[1.02] rounded-xl"
                 onClick={() => {
                   const firstProduct = farmer.products[0];
                   router.push(`/customer/product?farmerId=${farmer.id}&productType=${encodeURIComponent(firstProduct.type)}&breed=${encodeURIComponent(firstProduct.breed)}`);
                 }}
               >
                 {/* Farmer Image */}
-                <div className="relative h-40 sm:h-48 overflow-hidden">
+                <div className="relative h-36 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <img
                     src={farmer.image || "/placeholder.svg"}
                     alt={farmer.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleFavorite(farmer.id.toString());
                     }}
-                    className="absolute top-3 right-3 bg-white/90 hover:bg-white rounded-full p-2 transition-all"
+                    className="absolute top-2 right-2 bg-white/95 hover:bg-white rounded-full p-1.5 transition-all hover:scale-110 shadow-md z-20"
                   >
                     <Heart
-                      className={`h-5 w-5 ${
+                      className={`h-4 w-4 transition-all ${
                         isFavorite(farmer.id.toString())
-                          ? "fill-red-500 text-red-500"
+                          ? "fill-red-500 text-red-500 scale-110"
                           : "text-gray-600"
                       }`}
                     />
                   </button>
                   {farmer.verified && (
-                    <Badge className="absolute bottom-3 right-3 bg-accent text-accent-foreground gap-1">
+                    <Badge className="absolute top-2 left-2 bg-green-500 text-white gap-1 px-2 py-0.5 text-xs shadow-md z-20 border-0">
                       <ShieldCheck className="h-3 w-3" />
                       Verified
                     </Badge>
                   )}
+                  <div className="absolute bottom-2 left-2 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2 py-1 rounded-full shadow-md z-20">
+                    <MapPin className="h-3 w-3 text-primary" />
+                    <span className="text-xs font-semibold text-gray-700">{farmer.village}</span>
+                    <span className="text-xs text-gray-500">• {farmer.distance}km</span>
+                  </div>
                 </div>
 
-                <CardHeader className="pb-3 bg-gradient-to-b from-gray-50 to-white">
+                <CardHeader className="pb-2 pt-3 px-3">
                   <div className="flex items-start justify-between">
-                    <div>
-                      <CardTitle className="text-lg">{farmer.name}</CardTitle>
-                      <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
-                        <MapPin className="h-3 w-3" />
-                        {farmer.village} • {farmer.distance}
-                      </p>
+                    <div className="flex-1">
+                      <CardTitle className="text-base font-bold text-gray-800 group-hover:text-primary transition-colors">{farmer.name}</CardTitle>
                     </div>
-                    <div className="flex items-center gap-1 bg-primary/10 px-2 py-1 rounded-md">
-                      <Star className="h-4 w-4 fill-primary text-primary" />
-                      <span className="text-sm font-semibold">
+                    <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                      <span className="text-xs font-bold text-amber-700">
                         {farmer.rating}
                       </span>
                     </div>
                   </div>
                 </CardHeader>
 
-                <CardContent className="space-y-3 bg-white">
+                <CardContent className="space-y-2 pb-3 px-3">
                   {farmer.products.map((product, idx) => (
-                    <div key={idx} className="border-t pt-3 bg-gradient-to-b from-white to-gray-50/50 rounded-lg p-3 -mx-3">
+                    <div key={idx} className="border border-gray-100 rounded-lg p-2.5 bg-gradient-to-br from-gray-50 to-white hover:shadow-sm transition-all duration-200">
                       <div className="flex items-start justify-between mb-2">
-                        <div>
-                          <p className="font-semibold text-foreground">
+                        <div className="flex-1">
+                          <p className="font-bold text-gray-800 text-sm">
                             {product.type}
                           </p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs text-gray-500 mt-0.5">
                             {product.breed}
                           </p>
                         </div>
-                        <div className="text-right">
-                          <p className="text-lg font-bold text-primary">
+                        <div className="text-right bg-green-50 px-2 py-1 rounded-md border border-green-200">
+                          <p className="text-sm font-bold text-green-700">
                             {farmer.name === "Raju Goats" ? (
-                              <>₹{product.price} </>
+                              <>₹{product.price}</>
                             ) : (
                               <>₹{product.price}/kg</>
                             )}
@@ -916,39 +1405,40 @@ export default function CustomerPage() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground mb-3">
-                        <div>
-                          <span className="font-medium">Weight:</span>{" "}
-                          {farmer.name === "Raju Goats"
-                            ? product.weightRangeMin === product.weightRangeMax
-                              ? `${product.weightRangeMin}`
-                              : `${product.weightRangeMin}-${product.weightRangeMax}`
-                            : `${product.weightRangeMin}-${
-                                product.weightRangeMax
-                              }${product.category === "milk" ? "L" : "kg"}`}
-                        </div>
-                        <div>
-                          <span className="font-medium">Age:</span>{" "}
-                          {product.age}
-                        </div>
-                        <div className="col-span-2 flex items-center gap-2">
-                          <span className="font-medium">Available:</span>{" "}
-                          <span className="text-primary font-semibold">
-                            {product.available} units
+                      <div className="grid grid-cols-2 gap-1.5 mb-2">
+                        <div className="bg-white rounded-md p-1.5 border border-gray-100">
+                          <span className="text-xs text-gray-500 block">Weight</span>
+                          <span className="text-xs font-semibold text-gray-700">
+                            {farmer.name === "Raju Goats"
+                              ? product.weightRangeMin === product.weightRangeMax
+                                ? `${product.weightRangeMin}kg`
+                                : `${product.weightRangeMin}-${product.weightRangeMax}kg`
+                              : `${product.weightRangeMin}-${
+                                  product.weightRangeMax
+                                }${product.category === "milk" ? "L" : "kg"}`}
                           </span>
-                          {product.bulkAvailable && (
-                            <Badge
-                              variant="secondary"
-                              className="text-xs gap-1 bg-blue-100 text-blue-800"
-                            >
-                              <ChefHat className="h-3 w-3" />
-                              Bulk Available
-                            </Badge>
-                          )}
+                        </div>
+                        <div className="bg-white rounded-md p-1.5 border border-gray-100">
+                          <span className="text-xs text-gray-500 block">Age</span>
+                          <span className="text-xs font-semibold text-gray-700">{product.age}</span>
                         </div>
                       </div>
 
-                      <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
+                      <div className="flex items-center gap-1.5 mb-2 bg-blue-50 rounded-md p-1.5 border border-blue-100">
+                        <Package className="h-3 w-3 text-blue-600" />
+                        <span className="text-xs text-gray-600">Stock:</span>
+                        <span className="text-xs font-bold text-blue-700">
+                          {product.available}
+                        </span>
+                        {product.bulkAvailable && (
+                          <Badge className="ml-auto text-xs gap-0.5 bg-green-100 text-green-700 border-green-200 px-1.5 py-0">
+                            <ChefHat className="h-2.5 w-2.5" />
+                            Bulk
+                          </Badge>
+                        )}
+                      </div>
+
+                      <div className="flex gap-1.5" onClick={(e) => e.stopPropagation()}>
                         <div className="flex-1 flex items-center justify-center gap-1">
                           {(() => {
                             const currentQuantity = getItemQuantity(
@@ -970,15 +1460,21 @@ export default function CustomerPage() {
                               return (
                                 <Button
                                   size="sm"
-                                  className="w-full"
+                                  className="w-full font-semibold shadow-sm hover:shadow-md transition-all hover:scale-105 rounded-lg text-xs h-8"
                                   disabled={!canAdd}
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    console.log('Adding to cart:', product.type);
-                                    addToCart({
+                                    console.log('Adding to cart:', {
                                       farmerId: farmer.id.toString(),
                                       productType: product.type,
                                       breed: product.breed,
+                                      price: product.price,
+                                      available: product.available
+                                    });
+                                    addToCart({
+                                      farmerId: farmer.id.toString(),
+                                      productType: product.type,
+                                      breed: product.breed || 'Standard',
                                       price: product.price,
                                       weight:
                                         product.weightRangeMin &&
@@ -990,18 +1486,18 @@ export default function CustomerPage() {
                                     });
                                   }}
                                 >
-                                  <ShoppingCart className="h-4 w-4 mr-1" />
-                                  {canAdd ? "Add to Cart" : "Out of Stock"}
+                                  <ShoppingCart className="h-3 w-3 mr-1" />
+                                  {canAdd ? "Add" : "Out"}
                                 </Button>
                               );
                             }
 
                             return (
-                              <div className="flex items-center gap-1 bg-primary/10 rounded-md p-1 w-full">
+                              <div className="flex items-center gap-1 bg-green-50 rounded-lg p-1 w-full border border-green-200">
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 w-8 p-0 hover:bg-primary/20"
+                                  className="h-7 w-7 p-0 hover:bg-green-100 rounded-md"
                                   disabled={!canDecrease}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -1013,15 +1509,15 @@ export default function CustomerPage() {
                                     );
                                   }}
                                 >
-                                  <Minus className="h-4 w-4" />
+                                  <Minus className="h-4 w-4 text-green-700" />
                                 </Button>
-                                <span className="flex-1 text-center font-semibold text-sm">
+                                <span className="flex-1 text-center font-bold text-sm text-green-700">
                                   {currentQuantity}
                                 </span>
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 w-8 p-0 hover:bg-primary/20"
+                                  className="h-7 w-7 p-0 hover:bg-green-100 rounded-md"
                                   disabled={!canIncrease}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -1033,7 +1529,7 @@ export default function CustomerPage() {
                                     );
                                   }}
                                 >
-                                  <Plus className="h-4 w-4" />
+                                  <Plus className="h-4 w-4 text-green-700" />
                                 </Button>
                               </div>
                             );
@@ -1053,11 +1549,11 @@ export default function CustomerPage() {
           <Card className="mt-8 border-0 shadow-luxury-lg overflow-hidden relative group">
             <div className="absolute inset-0">
               <img 
-                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&h=600&fit=crop" 
+                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=7680&auto=format&fit=crop" 
                 alt="Function Hall"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-accent/85 to-primary/90" />
+              <div className="absolute inset-0 bg-black/40" />
             </div>
             <CardContent className="p-10 md:p-12 text-center relative z-10">
               <div className="inline-block px-6 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-4">

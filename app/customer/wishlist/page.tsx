@@ -12,66 +12,18 @@ import {
   Video,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useFavorites } from "@/hooks/use-favorites";
+import { useRouter } from "next/navigation";
 
 export default function WishlistScreen() {
-  const [wishlistItems, setWishlistItems] = useState([
-    {
-      id: 1,
-      farmer: "Raju Goats",
-      village: "Chevella",
-      distance: "12 km",
-      rating: 4.8,
-      verified: true,
-      product: {
-        type: "Goat",
-        breed: "Osmanabadi",
-        weight: "22-28 kg",
-        age: "8 months",
-        available: 8,
-        price: 750,
-      },
-      image: "/healthy-goat-farm-india.jpg",
-    },
-    {
-      id: 2,
-      farmer: "Lakshmi Farms",
-      village: "Shankarpally",
-      distance: "8 km",
-      rating: 4.9,
-      verified: true,
-      product: {
-        type: "Desi Chicken",
-        breed: "Country Chicken",
-        weight: "1.2-1.8 kg",
-        age: "6 months",
-        available: 25,
-        price: 420,
-      },
-      image: "/desi-country-chicken-farm.jpg",
-    },
-    {
-      id: 3,
-      farmer: "Krishna Dairy",
-      village: "Moinabad",
-      distance: "15 km",
-      rating: 4.7,
-      verified: true,
-      product: {
-        type: "Buffalo Milk",
-        breed: "Murrah Buffalo",
-        weight: "Per liter",
-        age: "Fresh Daily",
-        available: 50,
-        price: 65,
-      },
-      image: "/dairy-buffalo-milk-farm.jpg",
-    },
-  ]);
+  const router = useRouter();
+  const { favorites } = useFavorites();
+  const [wishlistItems, setWishlistItems] = useState<any[]>([]);
 
-  const removeFromWishlist = (id: number) => {
-    setWishlistItems(wishlistItems.filter((item) => item.id !== id));
-  };
+  useEffect(() => {
+    setWishlistItems([]);
+  }, [favorites]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -83,7 +35,17 @@ export default function WishlistScreen() {
       </header>
       
       <div className="container mx-auto px-4 py-6">
-        {wishlistItems.map((item) => (
+        {wishlistItems.length === 0 ? (
+          <div className="text-center py-12">
+            <Heart className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
+            <h3 className="text-xl font-semibold mb-2">Your wishlist is empty</h3>
+            <p className="text-muted-foreground mb-4">
+              Start adding your favorite farm-fresh products
+            </p>
+            <Button onClick={() => router.push('/customer')}>Explore Products</Button>
+          </div>
+        ) : (
+          wishlistItems.map((item) => (
           <Card key={item.id} className="overflow-hidden group relative">
             {/* Remove from wishlist button */}
             <Button
@@ -177,19 +139,9 @@ export default function WishlistScreen() {
               </div>
             </CardContent>
           </Card>
-        ))}
+          ))
+        )}
       </div>
-
-      {wishlistItems.length === 0 && (
-        <div className="text-center py-12">
-          <Heart className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
-          <h3 className="text-xl font-semibold mb-2">Your wishlist is empty</h3>
-          <p className="text-muted-foreground mb-4">
-            Start adding your favorite farm-fresh products
-          </p>
-          <Button>Explore Products</Button>
-        </div>
-      )}
     </div>
   );
 }

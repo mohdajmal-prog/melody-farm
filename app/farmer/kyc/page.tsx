@@ -55,43 +55,45 @@ export default function FarmerKYC() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/30 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50/30 py-8">
       <div className="container mx-auto px-4 max-w-3xl">
         {/* Header */}
-        <Card className="mb-6 border-2 border-secondary/20">
+        <Card className="mb-6 border-2 border-green-200 shadow-xl bg-gradient-to-br from-white to-green-50/50">
           <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="bg-secondary/10 p-3 rounded-xl">
-                <Sprout className="h-8 w-8 text-secondary" />
+            <div className="flex items-center gap-4 mb-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-400 via-green-500 to-green-600 p-4 rounded-2xl shadow-lg">
+                <Sprout className="h-full w-full text-white" />
               </div>
               <div>
-                <CardTitle className="text-2xl">Farmer KYC Verification</CardTitle>
-                <CardDescription>Complete your profile to start selling on Melody</CardDescription>
+                <CardTitle className="text-3xl font-bold bg-gradient-to-r from-green-600 to-green-700 bg-clip-text text-transparent">Farmer KYC Verification</CardTitle>
+                <CardDescription className="text-base mt-1">Complete your profile to start selling on Melody</CardDescription>
               </div>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-3">
               <div className="flex items-center justify-between text-sm">
-                <span className="font-medium">
+                <span className="font-semibold text-green-700">
                   Step {step} of {totalSteps}
                 </span>
-                <span className="text-muted-foreground">{Math.round(progress)}% Complete</span>
+                <span className="text-muted-foreground font-medium">{Math.round(progress)}% Complete</span>
               </div>
-              <Progress value={progress} className="h-2" />
+              <Progress value={progress} className="h-3 bg-green-100" />
             </div>
           </CardHeader>
         </Card>
 
         {/* Step 1: Personal Information */}
         {step === 1 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <User className="h-5 w-5 text-primary" />
+          <Card className="shadow-xl border-2 border-green-100">
+            <CardHeader className="bg-gradient-to-r from-green-50 to-transparent border-b">
+              <CardTitle className="flex items-center gap-3 text-xl">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                  <User className="h-5 w-5 text-white" />
+                </div>
                 Personal Information
               </CardTitle>
-              <CardDescription>Enter your basic details</CardDescription>
+              <CardDescription className="text-base">Enter your basic details</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-5 pt-6">
               <div className="space-y-2">
                 <Label htmlFor="fullName">Full Name (as per Aadhaar)</Label>
                 <Input
@@ -137,10 +139,10 @@ export default function FarmerKYC() {
               <Button
                 onClick={() => setStep(2)}
                 disabled={!formData.fullName || !formData.farmLocation}
-                className="w-full"
+                className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg"
                 size="lg"
               >
-                Continue to Documents
+                Continue to Documents →
               </Button>
             </CardContent>
           </Card>
@@ -148,15 +150,17 @@ export default function FarmerKYC() {
 
         {/* Step 2: Aadhaar & PAN */}
         {step === 2 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-primary" />
+          <Card className="shadow-xl border-2 border-green-100">
+            <CardHeader className="bg-gradient-to-r from-green-50 to-transparent border-b">
+              <CardTitle className="flex items-center gap-3 text-xl">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                  <FileText className="h-5 w-5 text-white" />
+                </div>
                 Identity Documents
               </CardTitle>
-              <CardDescription>Upload your Aadhaar and PAN card</CardDescription>
+              <CardDescription className="text-base">Upload your Aadhaar and PAN card</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-6 pt-6">
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="aadhaar">Aadhaar Number</Label>
@@ -235,17 +239,17 @@ export default function FarmerKYC() {
                 </div>
               </div>
 
-              <div className="flex gap-3">
-                <Button onClick={() => setStep(1)} variant="outline" className="flex-1 bg-transparent">
-                  Back
+              <div className="flex gap-3 pt-2">
+                <Button onClick={() => setStep(1)} variant="outline" className="flex-1 border-2">
+                  ← Back
                 </Button>
                 <Button
                   onClick={() => setStep(3)}
                   disabled={!formData.aadhaar || !formData.pan || !formData.aadhaarDoc || !formData.panDoc}
-                  className="flex-1"
+                  className="flex-1 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg"
                   size="lg"
                 >
-                  Continue to Bank Details
+                  Continue to Bank Details →
                 </Button>
               </div>
             </CardContent>
@@ -254,15 +258,17 @@ export default function FarmerKYC() {
 
         {/* Step 3: Bank Details */}
         {step === 3 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-primary" />
+          <Card className="shadow-xl border-2 border-green-100">
+            <CardHeader className="bg-gradient-to-r from-green-50 to-transparent border-b">
+              <CardTitle className="flex items-center gap-3 text-xl">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                  <Building2 className="h-5 w-5 text-white" />
+                </div>
                 Bank Account Details
               </CardTitle>
-              <CardDescription>For receiving payments from Melody</CardDescription>
+              <CardDescription className="text-base">For receiving payments from Melody</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-5 pt-6">
               <div className="space-y-2">
                 <Label htmlFor="bankAccount">Bank Account Number</Label>
                 <Input
@@ -322,17 +328,17 @@ export default function FarmerKYC() {
                 </div>
               </div>
 
-              <div className="flex gap-3">
-                <Button onClick={() => setStep(2)} variant="outline" className="flex-1 bg-transparent">
-                  Back
+              <div className="flex gap-3 pt-2">
+                <Button onClick={() => setStep(2)} variant="outline" className="flex-1 border-2">
+                  ← Back
                 </Button>
                 <Button
                   onClick={() => setStep(4)}
                   disabled={!formData.bankAccount || !formData.ifsc || !formData.bankDoc}
-                  className="flex-1"
+                  className="flex-1 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg"
                   size="lg"
                 >
-                  Continue to Verification
+                  Continue to Verification →
                 </Button>
               </div>
             </CardContent>
@@ -341,15 +347,17 @@ export default function FarmerKYC() {
 
         {/* Step 4: Selfie Verification */}
         {step === 4 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Camera className="h-5 w-5 text-primary" />
+          <Card className="shadow-xl border-2 border-green-100">
+            <CardHeader className="bg-gradient-to-r from-green-50 to-transparent border-b">
+              <CardTitle className="flex items-center gap-3 text-xl">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                  <Camera className="h-5 w-5 text-white" />
+                </div>
                 Selfie Verification
               </CardTitle>
-              <CardDescription>Upload a clear selfie holding your Aadhaar card</CardDescription>
+              <CardDescription className="text-base">Upload a clear selfie holding your Aadhaar card</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-6 pt-6">
               <div className="space-y-2">
                 <Label>Upload Selfie with Aadhaar</Label>
                 <div className="border-2 border-dashed rounded-lg p-8 text-center hover:border-primary transition-colors cursor-pointer">
@@ -395,17 +403,17 @@ export default function FarmerKYC() {
                 </div>
               </div>
 
-              <div className="flex gap-3">
-                <Button onClick={() => setStep(3)} variant="outline" className="flex-1 bg-transparent">
-                  Back
+              <div className="flex gap-3 pt-2">
+                <Button onClick={() => setStep(3)} variant="outline" className="flex-1 border-2">
+                  ← Back
                 </Button>
                 <Button
                   onClick={handleSubmit}
                   disabled={!formData.selfie || isSubmitting}
-                  className="flex-1 bg-secondary hover:bg-secondary/90"
+                  className="flex-1 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg"
                   size="lg"
                 >
-                  {isSubmitting ? "Submitting..." : "Submit for Verification"}
+                  {isSubmitting ? "Submitting..." : "Submit for Verification ✓"}
                 </Button>
               </div>
             </CardContent>

@@ -54,12 +54,11 @@ export default function OrdersPage() {
         // Fetch orders from API
         const response = await fetch(`/api/orders?customerId=${parsed.phone}`);
         if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(
-            `Failed to fetch orders: ${errorData.error} - ${
-              errorData.details ? JSON.stringify(errorData.details) : ""
-            }`
-          );
+          // If API fails, show empty orders instead of error
+          console.warn('Failed to fetch orders from API, showing empty state');
+          setOrders([]);
+          setLoading(false);
+          return;
         }
 
         const data = await response.json();

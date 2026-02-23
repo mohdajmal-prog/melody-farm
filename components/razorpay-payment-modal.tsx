@@ -123,42 +123,47 @@ const RazorpayPaymentModal = forwardRef<
         {!success ? (
           <>
             {/* Header */}
-            <DialogHeader className="p-4 border-b bg-primary/5">
-              <div>
-                <DialogTitle className="text-lg font-bold">
-                  Complete Payment
-                </DialogTitle>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Powered by Razorpay
-                </p>
+            <DialogHeader className="p-4 border-b bg-gradient-to-r from-green-50 to-emerald-50">
+              <div className="flex items-center justify-between">
+                <div>
+                  <DialogTitle className="text-xl font-bold text-gray-900">
+                    Complete Payment
+                  </DialogTitle>
+                  <p className="text-xs text-gray-600 mt-0.5 flex items-center gap-1">
+                    <Shield className="h-3 w-3" />
+                    Powered by Razorpay
+                  </p>
+                </div>
               </div>
             </DialogHeader>
 
             {/* Order Details */}
-            <div className="p-4 bg-muted/30 border-b">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground">Order ID</p>
-                  <p className="font-semibold text-sm">
-                    {orderDetails.orderId}
+            <div className="p-4 bg-white border-b">
+              <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-lg p-3">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <p className="text-xs text-gray-500">Order ID</p>
+                    <p className="font-semibold text-sm text-gray-900">
+                      {orderDetails.orderId}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-gray-500">Amount</p>
+                    <p className="text-2xl font-bold text-green-600">
+                      ₹{amount.toLocaleString()}
+                    </p>
+                  </div>
+                </div>
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-2">
+                  <p className="text-xs text-blue-800">
+                    Live animal weight may vary naturally. You will be charged only for the minimum guaranteed weight.
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className="text-sm text-muted-foreground">Amount</p>
-                  <p className="text-2xl font-bold text-primary">
-                    ₹{amount.toLocaleString()}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-3 bg-blue-50 border border-blue-200 rounded-lg p-3">
-                <p className="text-sm text-blue-800 font-medium">
-                  Live animal weight may vary naturally. You will be charged only for the minimum guaranteed weight.
-                </p>
               </div>
             </div>
 
             {/* Payment Methods */}
-            <div className="p-4 space-y-4">
+            <div className="p-4 space-y-3">
               <RadioGroup
                 value={paymentMethod}
                 onValueChange={(v) => setPaymentMethod(v as any)}
@@ -166,8 +171,8 @@ const RazorpayPaymentModal = forwardRef<
                 <div
                   className={`flex items-center space-x-3 p-3 border-2 rounded-lg cursor-pointer transition-all ${
                     paymentMethod === "upi"
-                      ? "border-primary bg-primary/5"
-                      : "border-muted"
+                      ? "border-green-500 bg-green-50"
+                      : "border-gray-200 hover:border-green-300"
                   }`}
                   onClick={() => setPaymentMethod("upi")}
                 >
@@ -176,16 +181,18 @@ const RazorpayPaymentModal = forwardRef<
                     htmlFor="upi"
                     className="flex items-center gap-2 cursor-pointer flex-1"
                   >
-                    <Smartphone className="h-5 w-5 text-primary" />
-                    <span className="font-medium">UPI</span>
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                      <Smartphone className="h-4 w-4 text-white" />
+                    </div>
+                    <span className="font-semibold text-sm text-gray-900">UPI</span>
                   </Label>
                 </div>
 
                 <div
                   className={`flex items-center space-x-3 p-3 border-2 rounded-lg cursor-pointer transition-all ${
                     paymentMethod === "card"
-                      ? "border-primary bg-primary/5"
-                      : "border-muted"
+                      ? "border-green-500 bg-green-50"
+                      : "border-gray-200 hover:border-green-300"
                   }`}
                   onClick={() => setPaymentMethod("card")}
                 >
@@ -194,16 +201,18 @@ const RazorpayPaymentModal = forwardRef<
                     htmlFor="card"
                     className="flex items-center gap-2 cursor-pointer flex-1"
                   >
-                    <CreditCard className="h-5 w-5 text-primary" />
-                    <span className="font-medium">Credit / Debit Card</span>
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                      <CreditCard className="h-4 w-4 text-white" />
+                    </div>
+                    <span className="font-semibold text-sm text-gray-900">Credit / Debit Card</span>
                   </Label>
                 </div>
 
                 <div
                   className={`flex items-center space-x-3 p-3 border-2 rounded-lg cursor-pointer transition-all ${
                     paymentMethod === "netbanking"
-                      ? "border-primary bg-primary/5"
-                      : "border-muted"
+                      ? "border-green-500 bg-green-50"
+                      : "border-gray-200 hover:border-green-300"
                   }`}
                   onClick={() => setPaymentMethod("netbanking")}
                 >
@@ -212,15 +221,17 @@ const RazorpayPaymentModal = forwardRef<
                     htmlFor="netbanking"
                     className="flex items-center gap-2 cursor-pointer flex-1"
                   >
-                    <Building2 className="h-5 w-5 text-primary" />
-                    <span className="font-medium">Net Banking</span>
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                      <Building2 className="h-4 w-4 text-white" />
+                    </div>
+                    <span className="font-semibold text-sm text-gray-900">Net Banking</span>
                   </Label>
                 </div>
               </RadioGroup>
 
               {/* UPI Form */}
               {paymentMethod === "upi" && (
-                <div className="space-y-3 pt-2">
+                <div className="space-y-2 pt-2">
                   <div className="space-y-2">
                     <Label htmlFor="upiId">Enter UPI ID</Label>
                     <Input
@@ -241,7 +252,7 @@ const RazorpayPaymentModal = forwardRef<
 
               {/* Card Form */}
               {paymentMethod === "card" && (
-                <div className="space-y-3 pt-2">
+                <div className="space-y-2 pt-2">
                   <div className="space-y-2">
                     <Label htmlFor="cardNumber">Card Number</Label>
                     <Input
@@ -258,7 +269,7 @@ const RazorpayPaymentModal = forwardRef<
                       maxLength={19}
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-2">
                       <Label htmlFor="cardExpiry">Expiry (MM/YY)</Label>
                       <Input
@@ -311,7 +322,7 @@ const RazorpayPaymentModal = forwardRef<
 
               {/* Net Banking Form */}
               {paymentMethod === "netbanking" && (
-                <div className="space-y-3 pt-2">
+                <div className="space-y-2 pt-2">
                   <div className="space-y-2">
                     <Label>Select Your Bank</Label>
                     <div className="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto">
@@ -335,20 +346,20 @@ const RazorpayPaymentModal = forwardRef<
             </div>
 
             {/* Security Badge */}
-            <div className="px-4 pb-2">
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Shield className="h-3 w-3" />
-                <Lock className="h-3 w-3" />
-                <span>Secure payment powered by Razorpay (Demo Mode)</span>
+            <div className="px-4 pb-3">
+              <div className="flex items-center justify-center gap-2 text-xs text-gray-600 bg-gray-50 rounded-lg p-2 border border-gray-200">
+                <Shield className="h-3 w-3 text-green-600" />
+                <Lock className="h-3 w-3 text-green-600" />
+                <span className="font-medium">Secure payment powered by Razorpay (Demo Mode)</span>
               </div>
             </div>
 
             {/* Pay Button */}
-            <div className="p-4 border-t">
+            <div className="p-4 pt-0">
               <Button
                 onClick={handlePayment}
                 disabled={processing}
-                className="w-full h-12 text-lg font-semibold"
+                className="w-full h-12 text-base font-bold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-xl transition-all"
                 size="lg"
               >
                 {processing ? (

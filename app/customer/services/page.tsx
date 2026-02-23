@@ -220,24 +220,25 @@ export default function ServicesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-card border-b shadow-sm sticky top-0 z-50">
+      <header className="bg-gradient-to-r from-primary to-primary/90 shadow-lg sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Button
               variant="ghost"
               size="icon"
               onClick={() => router.push("/customer")}
+              className="text-white hover:bg-white/20"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
             <div>
-              <h1 className="text-xl font-bold flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
+              <h1 className="text-xl font-bold flex items-center gap-2 text-white">
+                <Users className="h-5 w-5" />
                 Services
               </h1>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-white/90">
                 Professional services at your doorstep
               </p>
             </div>
@@ -254,7 +255,7 @@ export default function ServicesPage() {
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                   placeholder="Search services..."
-                  className="pl-10"
+                  className="pl-10 shadow-sm"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -283,18 +284,18 @@ export default function ServicesPage() {
               {filteredServices.map((service) => (
                 <Card
                   key={service.id}
-                  className="cursor-pointer hover:shadow-lg transition-shadow"
+                  className="cursor-pointer hover:shadow-xl transition-all duration-300 hover:scale-[1.02] border-2 border-gray-100"
                   onClick={() => setSelectedService(service.id)}
                 >
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 bg-primary/10 rounded-lg">
-                        <service.icon className="h-8 w-8 text-primary" />
+                      <div className="p-3 bg-gradient-to-br from-green-400 to-green-600 rounded-xl shadow-md">
+                        <service.icon className="h-8 w-8 text-white" />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-start justify-between mb-2">
-                          <h3 className="font-semibold text-lg">{service.name}</h3>
-                          <Badge variant="secondary" className="text-sm">
+                          <h3 className="font-bold text-lg">{service.name}</h3>
+                          <Badge className="text-sm bg-green-100 text-green-700 border-green-200">
                             {service.price}
                           </Badge>
                         </div>
@@ -302,12 +303,11 @@ export default function ServicesPage() {
                           {service.description}
                         </p>
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <div className="flex items-center gap-1">
-                            <Star className="h-4 w-4 fill-primary text-primary" />
-                            {service.rating}
+                          <div className="flex items-center gap-1 bg-amber-50 px-2 py-1 rounded-full">
+                            <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                            <span className="font-semibold text-amber-700">{service.rating}</span>
                           </div>
-                          <span>•</span>
-                          <span className={`flex items-center gap-1 ${service.available ? 'text-green-600' : 'text-red-600'}`}>
+                          <span className={`flex items-center gap-1 px-2 py-1 rounded-full ${service.available ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
                             <div className={`w-2 h-2 rounded-full ${service.available ? 'bg-green-600' : 'bg-red-600'}`} />
                             {service.available ? 'Available' : 'Unavailable'}
                           </span>
@@ -327,10 +327,12 @@ export default function ServicesPage() {
               if (!service) return null;
 
               return (
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-3">
-                      <service.icon className="h-6 w-6 text-primary" />
+                <Card className="border-2 border-gray-100 shadow-lg">
+                  <CardHeader className="bg-gradient-to-r from-gray-50 to-white">
+                    <CardTitle className="flex items-center gap-3 text-xl">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-md">
+                        <service.icon className="h-5 w-5 text-white" />
+                      </div>
                       Book {service.name}
                     </CardTitle>
                   </CardHeader>

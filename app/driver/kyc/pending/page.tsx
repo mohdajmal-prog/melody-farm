@@ -1,11 +1,34 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Clock, CheckCircle2, AlertCircle, Home } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 export default function DriverKYCPending() {
+  const router = useRouter();
+  const [isApproved, setIsApproved] = useState(false);
+
+  useEffect(() => {
+    const checkApproval = () => {
+      const userData = localStorage.getItem('melody_current_user');
+      if (userData) {
+        const user = JSON.parse(userData);
+        if (user.driverStatus === 'approved' || user.roles?.includes('driver')) {
+          setIsApproved(true);
+          router.push('/driver');
+        }
+      }
+    };
+    
+    checkApproval();
+    const interval = setInterval(checkApproval, 2000);
+    return () => clearInterval(interval);
+  }, [router]);
+
+  if (isApproved) return null;
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full space-y-6">
@@ -60,18 +83,19 @@ export default function DriverKYCPending() {
           </CardContent>
         </Card>
 
-        {/* Demo Override */}
-        <Card className="bg-accent/10 border-accent/30">
-          <CardContent className="p-4">
-            <p className="text-sm text-center text-accent-foreground">
-              <strong>Demo Mode:</strong>{" "}
-              <Link href="/admin" className="underline">
-                Login as Admin
-              </Link>{" "}
-              to approve KYC and continue demo
-            </p>
-          </CardContent>
-        </Card>
+        {!isApproved && (
+          <Card className="bg-accent/10 border-accent/30">
+            <CardContent className="p-4">
+              <p className="text-sm text-center text-accent-foreground">
+                <strong>Demo Mode:</strong>{" "}
+                <Link href="/admin" className="underline">
+                  Login as Admin
+                </Link>{" "}
+                to approve KYC and continue demo
+              </p>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   )

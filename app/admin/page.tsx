@@ -34,6 +34,8 @@ export default function AdminPage() {
   const [selectedTab, setSelectedTab] = useState("overview");
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [pendingFarmers, setPendingFarmers] = useState([]);
+  const [loadingPending, setLoadingPending] = useState(false);
 
   useEffect(() => {
     const isAuthenticated = localStorage.getItem("admin_authenticated");
@@ -46,7 +48,14 @@ export default function AdminPage() {
     if (selectedTab === "orders") {
       fetchOrders();
     }
+    if (selectedTab === "farmers") {
+      fetchPendingApplications();
+    }
   }, [selectedTab]);
+
+  useEffect(() => {
+    fetchPendingApplications();
+  }, []);
 
   const fetchOrders = async () => {
     setLoading(true);
@@ -58,6 +67,19 @@ export default function AdminPage() {
       console.error('Failed to fetch orders:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchPendingApplications = async () => {
+    setLoadingPending(true);
+    try {
+      const response = await fetch('/api/admin/pending-kyc');
+      const data = await response.json();
+      setPendingFarmers(data.applications || []);
+    } catch (error) {
+      console.error('Failed to fetch pending applications:', error);
+    } finally {
+      setLoadingPending(false);
     }
   };
 
@@ -75,29 +97,37 @@ export default function AdminPage() {
     pendingApprovals: 5,
   };
 
-  // Pending Farmer Approvals
-  const pendingFarmers = [
-    {
-      id: 1,
-      name: "Suresh Reddy",
-      village: "Maheshwaram",
-      phone: "+91 98765 43211",
-      products: "Goats, Sheep",
-      documents: { aadhaar: true, pan: true, photo: true },
-      videoUploaded: true,
-      appliedDate: "2025-12-23",
-    },
-    {
-      id: 2,
-      name: "Venkat Farms",
-      village: "Shadnagar",
-      phone: "+91 98765 43212",
-      products: "Desi Chicken",
-      documents: { aadhaar: true, pan: false, photo: true },
-      videoUploaded: false,
-      appliedDate: "2025-12-23",
-    },
-  ];
+
+
+  const handleApprove = async (applicant: any) => {
+    try {
+      const response = await fetch('/api/admin/approve-kyc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: applicant.phone, role: applicant.role }),
+      });
+      
+      if (response.ok) {
+        // Update user in localStorage
+        const userData = localStorage.getItem('melody_current_user');
+        if (userData) {
+          const user = JSON.parse(userData);
+          if (user.phone === applicant.phone) {
+            user.roles = user.roles || [];
+            if (!user.roles.includes(applicant.role)) {
+              user.roles.push(applicant.role);
+            }
+            user[`${applicant.role}Status`] = 'approved';
+            localStorage.setItem('melody_current_user', JSON.stringify(user));
+          }
+        }
+        alert(`${applicant.name} approved! User can now switch to ${applicant.role} role.`);
+        fetchPendingApplications();
+      }
+    } catch (error) {
+      alert('Failed to approve. Please try again.');
+    }
+  };
 
   // Live Orders
   const liveOrders = [
@@ -366,17 +396,17 @@ export default function AdminPage() {
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-4">
             {/* Pending Approvals Alert */}
-            {stats.pendingApprovals > 0 && (
+            {pendingFarmers.length > 0 && (
               <Card className="border-2 border-yellow-500/30 bg-yellow-500/5">
                 <CardContent className="p-4">
                   <div className="flex items-center gap-3">
                     <AlertCircle className="h-6 w-6 text-yellow-600 flex-shrink-0" />
                     <div className="flex-1">
                       <p className="font-semibold text-yellow-800">
-                        Pending Farmer Approvals
+                        Pending KYC Approvals
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        {stats.pendingApprovals} farmers waiting for
+                        {pendingFarmers.length} applications waiting for
                         verification
                       </p>
                     </div>
@@ -525,105 +555,113 @@ export default function AdminPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="pt-4 space-y-4">
-                {pendingFarmers.map((farmer) => (
-                  <Card key={farmer.id} className="border">
-                    <CardContent className="p-4">
-                      <div className="space-y-4">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <p className="font-bold text-lg">{farmer.name}</p>
-                            <p className="text-sm text-muted-foreground">
-                              {farmer.village} • {farmer.phone}
-                            </p>
-                            <p className="text-sm mt-1">
-                              <span className="text-muted-foreground">
-                                Products:
-                              </span>{" "}
-                              {farmer.products}
-                            </p>
+                {loadingPending ? (
+                  <div className="text-center py-8 text-muted-foreground">
+                    <Clock className="h-8 w-8 mx-auto mb-2 opacity-50 animate-spin" />
+                    <p>Loading applications...</p>
+                  </div>
+                ) : pendingFarmers.length === 0 ? (
+                  <div className="text-center py-8 text-muted-foreground">
+                    <CheckCircle2 className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                    <p>No pending applications</p>
+                  </div>
+                ) : (
+                  pendingFarmers.map((farmer: any) => (
+                    <Card key={farmer.id} className="border">
+                      <CardContent className="p-4">
+                        <div className="space-y-4">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <p className="font-bold text-lg">{farmer.name}</p>
+                              <p className="text-sm text-muted-foreground">
+                                {farmer.village} • {farmer.phone}
+                              </p>
+                              <p className="text-sm mt-1">
+                                <span className="text-muted-foreground">
+                                  Products:
+                                </span>{" "}
+                                {farmer.products}
+                              </p>
+                            </div>
+                            <Badge
+                              variant="outline"
+                              className="bg-yellow-500/10 text-yellow-700 border-yellow-500/20"
+                            >
+                              Pending Review
+                            </Badge>
                           </div>
-                          <Badge
-                            variant="outline"
-                            className="bg-yellow-500/10 text-yellow-700 border-yellow-500/20"
-                          >
-                            Pending Review
-                          </Badge>
-                        </div>
 
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                          <div className="flex items-center gap-2">
-                            {farmer.documents.aadhaar ? (
-                              <CheckCircle2 className="h-4 w-4 text-green-600" />
-                            ) : (
-                              <XCircle className="h-4 w-4 text-red-600" />
-                            )}
-                            <span className="text-sm">Aadhaar</span>
+                          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <div className="flex items-center gap-2">
+                              {farmer.documents.aadhaar ? (
+                                <CheckCircle2 className="h-4 w-4 text-green-600" />
+                              ) : (
+                                <XCircle className="h-4 w-4 text-red-600" />
+                              )}
+                              <span className="text-sm">Aadhaar</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              {farmer.documents.pan ? (
+                                <CheckCircle2 className="h-4 w-4 text-green-600" />
+                              ) : (
+                                <XCircle className="h-4 w-4 text-red-600" />
+                              )}
+                              <span className="text-sm">PAN</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              {farmer.documents.photo ? (
+                                <CheckCircle2 className="h-4 w-4 text-green-600" />
+                              ) : (
+                                <XCircle className="h-4 w-4 text-red-600" />
+                              )}
+                              <span className="text-sm">Photo</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              {farmer.videoUploaded ? (
+                                <CheckCircle2 className="h-4 w-4 text-green-600" />
+                              ) : (
+                                <XCircle className="h-4 w-4 text-red-600" />
+                              )}
+                              <span className="text-sm">Video</span>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            {farmer.documents.pan ? (
-                              <CheckCircle2 className="h-4 w-4 text-green-600" />
-                            ) : (
-                              <XCircle className="h-4 w-4 text-red-600" />
-                            )}
-                            <span className="text-sm">PAN</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            {farmer.documents.photo ? (
-                              <CheckCircle2 className="h-4 w-4 text-green-600" />
-                            ) : (
-                              <XCircle className="h-4 w-4 text-red-600" />
-                            )}
-                            <span className="text-sm">Photo</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            {farmer.videoUploaded ? (
-                              <CheckCircle2 className="h-4 w-4 text-green-600" />
-                            ) : (
-                              <XCircle className="h-4 w-4 text-red-600" />
-                            )}
-                            <span className="text-sm">Video</span>
-                          </div>
-                        </div>
 
-                        <div className="flex gap-2">
-                          <Button
-                            size="sm"
-                            className="flex-1 bg-primary hover:bg-primary/90"
-                            onClick={() => {
-                              alert(
-                                `${farmer.name} has been approved as a verified farmer!`
-                              );
-                            }}
-                          >
-                            <CheckCircle2 className="h-4 w-4 mr-1" />
-                            Approve
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="flex-1 gap-1 bg-transparent"
-                          >
-                            <Video className="h-4 w-4" />
-                            View Documents
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="destructive"
-                            className="flex-1"
-                            onClick={() => {
-                              alert(
-                                `${farmer.name}'s application has been rejected.`
-                              );
-                            }}
-                          >
-                            <XCircle className="h-4 w-4 mr-1" />
-                            Reject
-                          </Button>
+                          <div className="flex gap-2">
+                            <Button
+                              size="sm"
+                              className="flex-1 bg-primary hover:bg-primary/90"
+                              onClick={() => handleApprove(farmer)}
+                            >
+                              <CheckCircle2 className="h-4 w-4 mr-1" />
+                              Approve
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="flex-1 gap-1 bg-transparent"
+                            >
+                              <Video className="h-4 w-4" />
+                              View Documents
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="destructive"
+                              className="flex-1"
+                              onClick={() => {
+                                alert(
+                                  `${farmer.name}'s application has been rejected.`
+                                );
+                              }}
+                            >
+                              <XCircle className="h-4 w-4 mr-1" />
+                              Reject
+                            </Button>
+                          </div>
                         </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                      </CardContent>
+                    </Card>
+                  ))
+                )}
               </CardContent>
             </Card>
           </TabsContent>

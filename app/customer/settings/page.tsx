@@ -27,6 +27,9 @@ import {
   GraduationCap,
   HardHat,
   Settings,
+  Sparkles,
+  Zap,
+  Crown,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -67,7 +70,7 @@ export default function SettingsPage() {
   const employerPending = user.employerStatus === "pending";
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <header className="sticky top-0 z-50 bg-gradient-to-r from-primary to-primary/90 shadow-lg">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
@@ -105,7 +108,7 @@ export default function SettingsPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               {user.roles?.map((role: string) => (
-                <Badge key={role} variant="secondary" className="capitalize px-3 py-1 text-sm">
+                <Badge key={role} variant="secondary" className="capitalize px-3 py-1 text-sm bg-gradient-to-r from-green-500 to-green-600 text-white border-0">
                   {role}
                 </Badge>
               ))}
@@ -113,17 +116,23 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
 
-        <Card className="mb-6 border-2 border-primary/30 bg-white shadow-lg">
-          <CardHeader className="bg-gradient-to-r from-primary/5 to-transparent">
-            <CardTitle className="flex items-center gap-2 text-xl">
-              <ShieldCheck className="h-6 w-6 text-primary" />
-              Upgrade Your Account
-            </CardTitle>
-            <CardDescription className="text-base mt-1">
-              Expand your role to sell products or deliver orders
-            </CardDescription>
+        <Card className="mb-6 border-2 border-primary/20 bg-gradient-to-br from-white to-primary/5 shadow-xl">
+          <CardHeader className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border-b border-primary/10">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-lg">
+                <Sparkles className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  Unlock New Opportunities
+                </CardTitle>
+                <CardDescription className="text-base mt-1">
+                  Expand your role and start earning today
+                </CardDescription>
+              </div>
+            </div>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-4 pt-6">
             {/* Become a Farmer */}
             <Link
               href={
@@ -134,15 +143,15 @@ export default function SettingsPage() {
                   : "/farmer/kyc"
               }
             >
-              <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer bg-white border-2 border-gray-100">
-                <CardContent className="p-5 flex items-center justify-between">
+              <Card className="group hover:shadow-2xl hover:scale-[1.02] hover:border-green-400 transition-all duration-300 cursor-pointer bg-gradient-to-br from-white to-green-50/30 border-2 border-gray-200">
+                <CardContent className="p-6 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center">
-                      <Sprout className="h-6 w-6 text-secondary" />
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-400 via-green-500 to-green-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                      <Sprout className="h-7 w-7 text-white" />
                     </div>
                     <div>
-                      <p className="font-semibold">Become a Farmer</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="font-bold text-lg group-hover:text-green-600 transition-colors">Become a Farmer</p>
+                      <p className="text-sm text-muted-foreground mt-1">
                         {hasFarmerRole
                           ? "Farmer dashboard active"
                           : farmerPending
@@ -153,12 +162,12 @@ export default function SettingsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     {hasFarmerRole && (
-                      <Badge className="bg-green-500">Active</Badge>
+                      <Badge className="bg-gradient-to-r from-green-500 to-green-600 text-white border-0 px-3 py-1">✓ Active</Badge>
                     )}
                     {farmerPending && (
-                      <Badge variant="secondary">Pending</Badge>
+                      <Badge className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white border-0 px-3 py-1">⏳ Pending</Badge>
                     )}
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <ChevronRight className="h-6 w-6 text-muted-foreground group-hover:text-green-600 group-hover:translate-x-1 transition-all" />
                   </div>
                 </CardContent>
               </Card>
@@ -174,15 +183,15 @@ export default function SettingsPage() {
                   : "/driver/kyc"
               }
             >
-              <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer bg-white border-2 border-gray-100">
-                <CardContent className="p-5 flex items-center justify-between">
+              <Card className="group hover:shadow-2xl hover:scale-[1.02] hover:border-blue-400 transition-all duration-300 cursor-pointer bg-gradient-to-br from-white to-blue-50/30 border-2 border-gray-200">
+                <CardContent className="p-6 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center">
-                      <TruckIcon className="h-6 w-6 text-accent-foreground" />
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                      <TruckIcon className="h-7 w-7 text-white" />
                     </div>
                     <div>
-                      <p className="font-semibold">Become a Driver</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="font-bold text-lg group-hover:text-blue-600 transition-colors">Become a Driver</p>
+                      <p className="text-sm text-muted-foreground mt-1">
                         {hasDriverRole
                           ? "Driver dashboard active"
                           : driverPending
@@ -193,12 +202,12 @@ export default function SettingsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     {hasDriverRole && (
-                      <Badge className="bg-green-500">Active</Badge>
+                      <Badge className="bg-gradient-to-r from-green-500 to-green-600 text-white border-0 px-3 py-1">✓ Active</Badge>
                     )}
                     {driverPending && (
-                      <Badge variant="secondary">Pending</Badge>
+                      <Badge className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white border-0 px-3 py-1">⏳ Pending</Badge>
                     )}
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <ChevronRight className="h-6 w-6 text-muted-foreground group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
                   </div>
                 </CardContent>
               </Card>
@@ -214,15 +223,15 @@ export default function SettingsPage() {
                   : "/employer/kyc"
               }
             >
-              <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer bg-white border-2 border-gray-100">
-                <CardContent className="p-5 flex items-center justify-between">
+              <Card className="group hover:shadow-2xl hover:scale-[1.02] hover:border-purple-400 transition-all duration-300 cursor-pointer bg-gradient-to-br from-white to-purple-50/30 border-2 border-gray-200">
+                <CardContent className="p-6 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Briefcase className="h-6 w-6 text-primary" />
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400 via-purple-500 to-purple-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                      <Briefcase className="h-7 w-7 text-white" />
                     </div>
                     <div>
-                      <p className="font-semibold">Become an Employer</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="font-bold text-lg group-hover:text-purple-600 transition-colors">Become an Employer</p>
+                      <p className="text-sm text-muted-foreground mt-1">
                         {hasEmployerRole
                           ? "Employer dashboard active"
                           : employerPending
@@ -233,12 +242,12 @@ export default function SettingsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     {hasEmployerRole && (
-                      <Badge className="bg-green-500">Active</Badge>
+                      <Badge className="bg-gradient-to-r from-green-500 to-green-600 text-white border-0 px-3 py-1">✓ Active</Badge>
                     )}
                     {employerPending && (
-                      <Badge variant="secondary">Pending</Badge>
+                      <Badge className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white border-0 px-3 py-1">⏳ Pending</Badge>
                     )}
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <ChevronRight className="h-6 w-6 text-muted-foreground group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
                   </div>
                 </CardContent>
               </Card>
@@ -252,15 +261,15 @@ export default function SettingsPage() {
                   : "/customer/settings/services/student/register"
               }
             >
-              <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer bg-white border-2 border-gray-100">
-                <CardContent className="p-5 flex items-center justify-between">
+              <Card className="group hover:shadow-2xl hover:scale-[1.02] hover:border-amber-400 transition-all duration-300 cursor-pointer bg-gradient-to-br from-white to-amber-50/30 border-2 border-gray-200">
+                <CardContent className="p-6 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center">
-                      <GraduationCap className="h-6 w-6 text-green-600" />
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                      <GraduationCap className="h-7 w-7 text-white" />
                     </div>
                     <div>
-                      <p className="font-semibold">Become a Student</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="font-bold text-lg group-hover:text-amber-600 transition-colors">Become a Student</p>
+                      <p className="text-sm text-muted-foreground mt-1">
                         {hasStudentRole
                           ? "Student services active"
                           : "Offer part-time work and earn"}
@@ -269,9 +278,9 @@ export default function SettingsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     {hasStudentRole && (
-                      <Badge className="bg-green-500">Active</Badge>
+                      <Badge className="bg-gradient-to-r from-green-500 to-green-600 text-white border-0 px-3 py-1">✓ Active</Badge>
                     )}
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <ChevronRight className="h-6 w-6 text-muted-foreground group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
                   </div>
                 </CardContent>
               </Card>
@@ -279,15 +288,15 @@ export default function SettingsPage() {
 
             {/* Become a Worker */}
             <Link href="/customer/settings/services">
-              <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer bg-white border-2 border-gray-100">
-                <CardContent className="p-5 flex items-center justify-between">
+              <Card className="group hover:shadow-2xl hover:scale-[1.02] hover:border-orange-400 transition-all duration-300 cursor-pointer bg-gradient-to-br from-white to-orange-50/30 border-2 border-gray-200">
+                <CardContent className="p-6 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center">
-                      <HardHat className="h-6 w-6 text-orange-600" />
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                      <HardHat className="h-7 w-7 text-white" />
                     </div>
                     <div>
-                      <p className="font-semibold">Become a Worker</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="font-bold text-lg group-hover:text-orange-600 transition-colors">Become a Worker</p>
+                      <p className="text-sm text-muted-foreground mt-1">
                         {hasWorkerRole
                           ? "Worker services active"
                           : "Find daily-wage jobs and earn"}
@@ -296,9 +305,9 @@ export default function SettingsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     {hasWorkerRole && (
-                      <Badge className="bg-green-500">Active</Badge>
+                      <Badge className="bg-gradient-to-r from-green-500 to-green-600 text-white border-0 px-3 py-1">✓ Active</Badge>
                     )}
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <ChevronRight className="h-6 w-6 text-muted-foreground group-hover:text-orange-600 group-hover:translate-x-1 transition-all" />
                   </div>
                 </CardContent>
               </Card>
@@ -316,8 +325,8 @@ export default function SettingsPage() {
               <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer bg-white border-2 border-gray-100">
                 <CardContent className="p-5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Calendar className="h-5 w-5 text-primary" />
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center shadow-md">
+                      <Calendar className="h-5 w-5 text-white" />
                     </div>
                     <span className="font-semibold">My Plans</span>
                   </div>
@@ -330,8 +339,8 @@ export default function SettingsPage() {
               <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer bg-white border-2 border-gray-100">
                 <CardContent className="p-5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Wallet className="h-5 w-5 text-primary" />
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-md">
+                      <Wallet className="h-5 w-5 text-white" />
                     </div>
                     <span className="font-semibold">Wallet & Payments</span>
                   </div>
@@ -344,8 +353,8 @@ export default function SettingsPage() {
               <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer bg-white border-2 border-gray-100">
                 <CardContent className="p-5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Bell className="h-5 w-5 text-primary" />
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-rose-600 flex items-center justify-center shadow-md">
+                      <Bell className="h-5 w-5 text-white" />
                     </div>
                     <span className="font-semibold">Notifications</span>
                   </div>
@@ -358,8 +367,8 @@ export default function SettingsPage() {
               <Card className="hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer border-2 border-primary/40 bg-gradient-to-r from-primary/5 to-transparent">
                 <CardContent className="p-5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
-                      <Settings className="h-5 w-5 text-primary" />
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-violet-600 flex items-center justify-center shadow-md">
+                      <Crown className="h-5 w-5 text-white" />
                     </div>
                     <span className="font-semibold">Admin Panel</span>
                   </div>

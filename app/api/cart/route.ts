@@ -15,6 +15,8 @@ export async function POST(request: NextRequest) {
       minimumGuaranteedWeight,
     } = body;
 
+    console.log('Cart POST request:', { customerId, farmerId, productType, breed, quantity, price });
+
     if (!customerId || !farmerId || !productType) {
       return NextResponse.json(
         { error: "Customer ID, Farmer ID, and Product Type are required" },
@@ -37,10 +39,10 @@ export async function POST(request: NextRequest) {
       message: "Item added to cart",
       cartItemId: item.id,
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Cart add error:", error);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Internal server error", details: error.message },
       { status: 500 }
     );
   }

@@ -18,12 +18,21 @@ class CartStorage {
   private db: Db | null = null;
 
   private async connect() {
-    if (!this.client) {
-      this.client = new MongoClient(process.env.MONGODB_URI!);
-      await this.client.connect();
-      this.db = this.client.db();
+    try {
+      if (!this.client) {
+        const uri = process.env.MONGODB_URI;
+        if (!uri) {
+          throw new Error('MONGODB_URI is not defined');
+        }
+        this.client = new MongoClient(uri);
+        await this.client.connect();
+        this.db = this.client.db();
+      }
+      return this.db!;
+    } catch (error) {
+      console.error('MongoDB connection error:', error);
+      throw error;
     }
-    return this.db!;
   }
 
   async getItems(customerId: string): Promise<CartItem[]> {
@@ -37,36 +46,57 @@ class CartStorage {
   }
 
   async addItem(customerId: string, item: Omit<CartItem, 'id' | 'customerId' | 'createdAt'>): Promise<CartItem> {
-    const db = await this.connect();
-    
-    const existing = await db.collection('cart').findOne({
-      customerId,
-      farmerId: item.farmerId,
-      productType: item.productType,
-      breed: item.breed
-    });
+    try {
+      const db = await this.connect();
+      
+      const existing = await db.collection('cart').findOne({
+        customerId,
+        farmerId: item.farmerId,
+        productType: item.productType,
+        breed: item.breed
+      });
 
-    if (existing) {
-      const updated = await db.collection('cart').findOneAndUpdate(
-        { _id: existing._id },
-        { $inc: { quantity: item.quantity } },
-        { returnDocument: 'after' }
-      );
-      if (updated.value) {
-        return { ...updated.value, id: updated.value._id.toString() };
-      } else {
-        // Fallback: get the updated document
-        const updatedDoc = await db.collection('cart').findOne({ _id: existing._id });
-        return { ...updatedDoc, id: updatedDoc._id.toString() };
+      if (existing) {
+        await db.collection('cart').updateOne(
+          { _id: existing._id },
+          { $inc: { quantity: item.quantity } }
+        );
+        const updated = await db.collection('cart').findOne({ _id: existing._id });
+        return { ...updated, id: updated!._id.toString() } as CartItem;
       }
-    } else {
-      const newItem = {
+      
+      const newItem: any = {
         ...item,
         customerId,
         createdAt: new Date(),
       };
       const result = await db.collection('cart').insertOne(newItem);
-      return { ...newItem, id: result.insertedId.toString() };
+      return { ...newItem, id: result.insertedId.toString() } as CartItem;
+    } catch (error) {
+      console.error('CartStorage addItem error, using localStorage fallback:', error);
+      // Fallback to localStorage
+      const cartKey = `cart_${customerId}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
+      const existing = cart.find((i: any) => 
+        i.farmerId === item.farmerId && 
+        i.productType === item.productType && 
+        i.breed === item.breed
+      );
+      
+      if (existing) {
+        existing.quantity += item.quantity;
+      } else {
+        const newItem = {
+          ...item,
+          id: Date.now().toString(),
+          customerId,
+          createdAt: new Date(),
+        };
+        cart.push(newItem);
+      }
+      
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      return existing || cart[cart.length - 1];
     }
   }
 

@@ -29,8 +29,7 @@ export default function BulkOrderPage() {
     eventType: "",
     eventDate: "",
     guestCount: "",
-    productType: "goat",
-    quantity: "",
+    selectedProducts: [] as Array<{ id: string; quantity: string }>,
     address: "",
     phone: "",
     specialRequirements: "",
@@ -44,20 +43,20 @@ export default function BulkOrderPage() {
     { id: "chicken", name: "Desi Chicken", minQty: 30, price: 420, unit: "kg" },
   ]
 
-  const selectedProduct = products.find((p) => p.id === formData.productType)
-  const meatAmount = selectedProduct ? Number.parseInt(formData.quantity || "0") * selectedProduct.price : 0
-  const butcherAmount = formData.butcherService * 2500
-  const cateringAmount = formData.cateringWorkers * 1800
+  const meatAmount = formData.selectedProducts.reduce((total, item) => {
+    const product = products.find(p => p.id === item.id);
+    return total + (product ? Number.parseInt(item.quantity || "0") * product.price : 0);
+  }, 0);
+  const butcherAmount = formData.butcherService * 700
+  const cateringAmount = formData.cateringWorkers * 300
   const totalAmount = meatAmount + butcherAmount + cateringAmount
   const advancePayment = totalAmount * 0.3 // 30% advance
-
-  console.log("Selected product:", selectedProduct, "Meat amount:", meatAmount, "Total amount:", totalAmount)
 
   const [showPaymentModal, setShowPaymentModal] = useState(false)
 
   const handleSubmit = () => {
-    if (!formData.hallName || !formData.eventDate || !formData.quantity) {
-      alert("Please fill all required fields")
+    if (!formData.hallName || !formData.eventDate || formData.selectedProducts.length === 0) {
+      alert("Please fill all required fields and select at least one product")
       return
     }
     setStep("payment")
@@ -74,22 +73,22 @@ export default function BulkOrderPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-card border-b shadow-sm sticky top-0 z-50">
+      <header className="bg-gradient-to-r from-primary to-primary/90 shadow-lg sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Link href="/customer">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="text-white hover:bg-white/20">
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             </Link>
             <div>
-              <h1 className="text-xl font-bold flex items-center gap-2">
-                <ShoppingCart className="h-5 w-5 text-secondary" />
+              <h1 className="text-xl font-bold flex items-center gap-2 text-white">
+                <ShoppingCart className="h-5 w-5" />
                 Function Hall Bulk Order
               </h1>
-              <p className="text-sm text-muted-foreground">Fresh meat for weddings & events</p>
+              <p className="text-sm text-white/90">Fresh meat for weddings & events</p>
             </div>
           </div>
         </div>
@@ -99,35 +98,13 @@ export default function BulkOrderPage() {
         {/* Order Form */}
         {step === "form" && (
           <div className="space-y-6">
-            {/* Trust Badges */}
-            <Card className="bg-gradient-to-r from-secondary/5 via-primary/5 to-accent/10 border-2 border-primary/20">
-              <CardContent className="p-4">
-                <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Video className="h-4 w-4 text-primary" />
-                    <span className="font-medium">Live Cutting Video</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-primary" />
-                    <span className="font-medium">GST Invoice</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-primary" />
-                    <span className="font-medium">Quality Guaranteed</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-primary" />
-                    <span className="font-medium">On-Time Delivery</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
             {/* Event Details */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-primary" />
+            <Card className="border-2 border-gray-100 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="bg-gradient-to-r from-gray-50 to-white">
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-md">
+                    <Calendar className="h-5 w-5 text-white" />
+                  </div>
                   Event Details
                 </CardTitle>
               </CardHeader>
@@ -200,61 +177,85 @@ export default function BulkOrderPage() {
             </Card>
 
             {/* Product Selection */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <ShoppingCart className="h-5 w-5 text-secondary" />
+            <Card className="border-2 border-gray-100 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="bg-gradient-to-r from-gray-50 to-white">
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-md">
+                    <ShoppingCart className="h-5 w-5 text-white" />
+                  </div>
                   Product Selection
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Select Product Type</Label>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {products.map((product) => (
-                      <Card
-                        key={product.id}
-                        className={`cursor-pointer transition-all ${
-                          formData.productType === product.id
-                            ? "border-2 border-secondary bg-secondary/5"
-                            : "border hover:border-primary/50"
-                        }`}
-                        onClick={() => {
-                          console.log("Selected product:", product.id);
-                          setFormData({ ...formData, productType: product.id });
-                        }}
-                      >
-                        <CardContent className="p-4">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <p className="font-semibold">{product.name}</p>
-                              <p className="text-sm text-muted-foreground">Min: {product.minQty}kg</p>
+                  <Label>Select Products (Multiple Selection Allowed)</Label>
+                  <div className="space-y-3">
+                    {products.map((product) => {
+                      const selectedItem = formData.selectedProducts.find(p => p.id === product.id);
+                      const isSelected = !!selectedItem;
+                      
+                      return (
+                        <Card
+                          key={product.id}
+                          className={`transition-all ${
+                            isSelected
+                              ? "border-2 border-secondary bg-secondary/5"
+                              : "border hover:border-primary/50"
+                          }`}
+                        >
+                          <CardContent className="p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex-1">
+                                <p className="font-semibold">{product.name}</p>
+                                <p className="text-sm text-muted-foreground">₹{product.price}/kg</p>
+                              </div>
+                              <Button
+                                size="sm"
+                                variant={isSelected ? "default" : "outline"}
+                                onClick={() => {
+                                  if (isSelected) {
+                                    setFormData({
+                                      ...formData,
+                                      selectedProducts: formData.selectedProducts.filter(p => p.id !== product.id)
+                                    });
+                                  } else {
+                                    setFormData({
+                                      ...formData,
+                                      selectedProducts: [...formData.selectedProducts, { id: product.id, quantity: "" }]
+                                    });
+                                  }
+                                }}
+                              >
+                                {isSelected ? "Remove" : "Add"}
+                              </Button>
                             </div>
-                            <div className="text-right">
-                              <p className="text-lg font-bold text-primary">₹{product.price}</p>
-                              <p className="text-xs text-muted-foreground">per {product.unit}</p>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
+                            {isSelected && (
+                              <div className="space-y-2">
+                                <Label htmlFor={`quantity-${product.id}`}>Quantity (kg)</Label>
+                                <Input
+                                  id={`quantity-${product.id}`}
+                                  type="number"
+                                  placeholder="Enter quantity in kg"
+                                  value={selectedItem.quantity}
+                                  onChange={(e) => {
+                                    setFormData({
+                                      ...formData,
+                                      selectedProducts: formData.selectedProducts.map(p => 
+                                        p.id === product.id ? { ...p, quantity: e.target.value } : p
+                                      )
+                                    });
+                                  }}
+                                />
+                                {selectedItem.quantity && Number.parseInt(selectedItem.quantity) < product.minQty && (
+                                  <p className="text-sm text-destructive">Minimum order quantity is {product.minQty} kg</p>
+                                )}
+                              </div>
+                            )}
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
                   </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="quantity">Quantity (kg) *</Label>
-                  <Input
-                    id="quantity"
-                    type="number"
-                    placeholder={`Minimum ${selectedProduct?.minQty} kg`}
-                    value={formData.quantity}
-                    onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                  />
-                  {selectedProduct &&
-                    formData.quantity &&
-                    Number.parseInt(formData.quantity) < selectedProduct.minQty && (
-                      <p className="text-sm text-destructive">Minimum order quantity is {selectedProduct.minQty} kg</p>
-                    )}
                 </div>
 
                 <div className="space-y-2">
@@ -271,10 +272,12 @@ export default function BulkOrderPage() {
             </Card>
 
             {/* Additional Services */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <ChefHat className="h-5 w-5 text-secondary" />
+            <Card className="border-2 border-gray-100 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="bg-gradient-to-r from-gray-50 to-white">
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center shadow-md">
+                    <ChefHat className="h-5 w-5 text-white" />
+                  </div>
                   Additional Services
                 </CardTitle>
               </CardHeader>
@@ -283,13 +286,13 @@ export default function BulkOrderPage() {
                   <div className="p-4 border rounded-lg hover:bg-muted/50 transition-colors">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <ChefHat className="h-6 w-6 text-primary" />
+                        <ChefHat className="h-6 w-6 text-green-600" />
                         <div>
                           <p className="font-semibold">Professional Butcher Service</p>
                           <p className="text-sm text-muted-foreground">Expert butcher for live cutting and meat preparation</p>
                         </div>
                       </div>
-                      <span className="font-bold text-primary">₹2,500 each</span>
+                      <span className="font-bold text-primary">₹700 each</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Label htmlFor="butcherService" className="text-sm font-medium">Number of Butchers:</Label>
@@ -309,13 +312,13 @@ export default function BulkOrderPage() {
                   <div className="p-4 border rounded-lg hover:bg-muted/50 transition-colors">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <Users className="h-6 w-6 text-primary" />
+                        <Users className="h-6 w-6 text-green-600" />
                         <div>
                           <p className="font-semibold">Catering Workers</p>
                           <p className="text-sm text-muted-foreground">Skilled catering staff for food preparation and service</p>
                         </div>
                       </div>
-                      <span className="font-bold text-primary">₹1,800 each</span>
+                      <span className="font-bold text-primary">₹300 each</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Label htmlFor="cateringWorkers" className="text-sm font-medium">Number of Workers:</Label>
@@ -337,13 +340,20 @@ export default function BulkOrderPage() {
 
             {/* Price Summary */}
             {totalAmount > 0 && (
-              <Card className="border-2 border-primary/20 bg-primary/5">
+              <Card className="border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 shadow-lg">
                 <CardContent className="p-6">
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium">Meat ({formData.quantity}kg):</span>
-                      <span className="font-semibold">₹{meatAmount.toLocaleString()}</span>
-                    </div>
+                    {formData.selectedProducts.map((item) => {
+                      const product = products.find(p => p.id === item.id);
+                      if (!product) return null;
+                      const amount = Number.parseInt(item.quantity || "0") * product.price;
+                      return (
+                        <div key={item.id} className="flex items-center justify-between">
+                          <span className="font-medium">{product.name} ({item.quantity}kg):</span>
+                          <span className="font-semibold">₹{amount.toLocaleString()}</span>
+                        </div>
+                      );
+                    })}
                     {formData.butcherService > 0 && (
                       <div className="flex items-center justify-between">
                         <span className="font-medium">Butcher Service ({formData.butcherService}):</span>
@@ -373,7 +383,7 @@ export default function BulkOrderPage() {
               </Card>
             )}
 
-            <Button onClick={handleSubmit} size="lg" className="w-full bg-secondary hover:bg-secondary/90">
+            <Button onClick={handleSubmit} size="lg" className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-xl transition-all font-bold">
               Proceed to Payment
             </Button>
           </div>
@@ -385,21 +395,23 @@ export default function BulkOrderPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <IndianRupee className="h-5 w-5 text-primary" />
+                  <IndianRupee className="h-5 w-5 text-green-600" />
                   Payment - Advance (30%)
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="p-4 bg-muted/50 rounded-lg">
                   <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span className="text-sm text-muted-foreground">Product:</span>
-                      <span className="font-medium">{selectedProduct?.name}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-sm text-muted-foreground">Quantity:</span>
-                      <span className="font-medium">{formData.quantity} kg</span>
-                    </div>
+                    {formData.selectedProducts.map((item) => {
+                      const product = products.find(p => p.id === item.id);
+                      if (!product) return null;
+                      return (
+                        <div key={item.id} className="flex justify-between">
+                          <span className="text-sm text-muted-foreground">{product.name}:</span>
+                          <span className="font-medium">{item.quantity} kg</span>
+                        </div>
+                      );
+                    })}
                     <div className="flex justify-between">
                       <span className="text-sm text-muted-foreground">Event Date:</span>
                       <span className="font-medium">{formData.eventDate}</span>

@@ -54,6 +54,10 @@ export default function ButcherServicePage() {
               </div>
               <h2 className="text-2xl font-bold text-green-700">Booking Confirmed!</h2>
               <p className="text-muted-foreground">Your butcher service has been booked successfully.</p>
+              <div className="bg-green-50 border border-green-200 p-4 rounded-lg text-left space-y-2">
+                <p className="text-lg font-bold text-green-800">Butcher: Piroji</p>
+                <p className="text-sm text-gray-600">Contact: +91 98765 43210</p>
+              </div>
               <div className="bg-gray-50 p-4 rounded-lg text-left space-y-2">
                 <p><span className="font-semibold">Butchers:</span> {formData.numberOfButchers}</p>
                 <p><span className="font-semibold">Meat Type:</span> {formData.meatType}</p>
